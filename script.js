@@ -65,6 +65,10 @@ let videnteAtivo = true;
 
 let quantidadeJogadores = 4;
 
+let papeisJogadores = [];
+let jogadorAtual = 0;
+let papelRevelado = false;
+
 let palavras = [];
 
 function montarBanco(){
@@ -165,6 +169,88 @@ function sortear4(){
 
 }
 
+function prepararPapeis(){
+
+    papeisJogadores = [];
+
+    //------------------------
+    // PREFEITO
+    //------------------------
+
+    papeisJogadores.push("prefeito");
+
+
+    //------------------------
+    // QUANTIDADE DE LOBISOMENS
+    //------------------------
+
+    let quantidadeLobisomens = 1;
+
+    if(quantidadeJogadores >= 7 && quantidadeJogadores <= 11){
+
+        quantidadeLobisomens = 2;
+
+    }
+
+    else if(quantidadeJogadores >= 12){
+
+        quantidadeLobisomens = 3;
+
+    }
+
+
+    //------------------------
+    // ADICIONA OS LOBISOMENS
+    //------------------------
+
+    for(let i = 0; i < quantidadeLobisomens; i++){
+
+        papeisJogadores.push("lobisomem");
+
+    }
+
+
+    //------------------------
+    // VIDENTE
+    //------------------------
+
+    if(videnteAtivo){
+
+        papeisJogadores.push("vidente");
+
+    }
+
+
+    //------------------------
+    // ALDEÕES
+    //------------------------
+
+    while(papeisJogadores.length < quantidadeJogadores){
+
+        papeisJogadores.push("aldeao");
+
+    }
+
+
+    //------------------------
+    // EMBARALHAR
+    //------------------------
+
+    papeisJogadores = embaralhar(papeisJogadores);
+
+
+    //------------------------
+    // COMEÇAR DISTRIBUIÇÃO
+    //------------------------
+
+    jogadorAtual = 0;
+
+    papelRevelado = false;
+
+    distribuirPapel();
+
+}
+
 //------------------------
 // TELA INICIAL
 //------------------------
@@ -177,9 +263,7 @@ function inicio(){
 
     mostrar(`
 
-
         <div class="configuracao">
-
 
             <label class="switchArea">
 
@@ -195,62 +279,54 @@ function inicio(){
 
             </label>
 
-
-
             <label class="jogadores">
 
                 👥 Jogadores:
 
-                <input 
-                type="number"
-                id="quantidadeJogadores"
-                min="1"
-                max="20"
-                value="4">
+                <input
+                    type="number"
+                    id="quantidadeJogadores"
+                    min="3"
+                    max="20"
+                    value="4">
 
             </label>
 
-
-
             <h2>Dificuldade</h2>
-
 
             <div class="opcoesDificuldade">
 
-
-                <button class="dificuldadeBtn"
-                data-nivel="muitoFacil">
+                <button
+                    class="dificuldadeBtn"
+                    data-nivel="muitoFacil">
                     Muito Fácil
                 </button>
 
-
-                <button class="dificuldadeBtn"
-                data-nivel="facil">
+                <button
+                    class="dificuldadeBtn"
+                    data-nivel="facil">
                     Fácil
                 </button>
 
-
-                <button class="dificuldadeBtn"
-                data-nivel="medio">
+                <button
+                    class="dificuldadeBtn"
+                    data-nivel="medio">
                     Médio
                 </button>
 
-
-                <button class="dificuldadeBtn"
-                data-nivel="dificil">
+                <button
+                    class="dificuldadeBtn"
+                    data-nivel="dificil">
                     Difícil
                 </button>
 
-
-                <button class="dificuldadeBtn"
-                data-nivel="extremo">
+                <button
+                    class="dificuldadeBtn"
+                    data-nivel="extremo">
                     Extremo
                 </button>
 
-
             </div>
-
-
 
             <button id="iniciar">
 
@@ -258,73 +334,302 @@ function inicio(){
 
             </button>
 
-
         </div>
-
 
     `);
 
-
-
-    document
-    .getElementById("iniciar")
-    .onclick=()=>{
-
-
-        dificuldade = dificuldade || "medio";
-
-
-        videnteAtivo =
-        document.getElementById("vidente").checked;
-
-
-        quantidadeJogadores =
-        Number(
-            document.getElementById("quantidadeJogadores").value
-        );
-
-
-        dormirTodos();
-
-
-    };
-
-
-
+    //------------------------
+    // BOTÃO INICIAR
+    //------------------------
 
     document
-    .querySelectorAll(".dificuldadeBtn")
-    .forEach(botao=>{
+        .getElementById("iniciar")
+        .onclick = function(){
 
+            dificuldade = dificuldade || "medio";
 
-        botao.onclick=()=>{
+            videnteAtivo =
+                document.getElementById("vidente").checked;
 
+            quantidadeJogadores =
+                Number(
+                    document.getElementById("quantidadeJogadores").value
+                );
 
-            document
-            .querySelectorAll(".dificuldadeBtn")
-            .forEach(b=>
-                b.classList.remove("selecionado")
-            );
+            const minimo = videnteAtivo ? 4 : 3;
 
+            if(
+                !Number.isInteger(quantidadeJogadores) ||
+                quantidadeJogadores < minimo ||
+                quantidadeJogadores > 20
+            ){
 
-            botao.classList.add("selecionado");
+                alert(
+                    videnteAtivo
+                    ? "Com o Vidente ativado, são necessários pelo menos 4 jogadores."
+                    : "São necessários pelo menos 3 jogadores."
+                );
 
+                return;
 
-            dificuldade =
-            botao.dataset.nivel;
+            }
 
+            prepararPapeis();
 
         };
 
 
-    });
+    //------------------------
+    // BOTÕES DE DIFICULDADE
+    //------------------------
 
+    document
+        .querySelectorAll(".dificuldadeBtn")
+        .forEach(botao => {
+
+            botao.onclick = function(){
+
+                document
+                    .querySelectorAll(".dificuldadeBtn")
+                    .forEach(b => {
+
+                        b.classList.remove("selecionado");
+
+                    });
+
+                botao.classList.add("selecionado");
+
+                dificuldade =
+                    botao.dataset.nivel;
+
+            };
+
+        });
 
 }
 
+
 //------------------------
-// TODOS DORMEM
+// MOSTRAR JOGADOR
 //------------------------
+
+function distribuirPapel(){
+
+    papelRevelado = false;
+
+    mostrar(`
+
+        <div class="distribuicao">
+
+            <div class="iconePassagem">
+                📱
+            </div>
+
+            <h2>
+                Jogador ${jogadorAtual + 1}
+            </h2>
+
+            <p>
+                Pegue o celular.
+            </p>
+
+            <p class="instrucao">
+                Quando estiver pronto,
+                toque para revelar seu papel.
+            </p>
+
+            <button id="revelarPapel">
+
+                REVELAR MEU PAPEL
+
+            </button>
+
+        </div>
+
+    `);
+
+    document
+        .getElementById("revelarPapel")
+        .onclick = revelarPapel;
+
+}
+
+
+//------------------------
+// REVELAR PAPEL
+//------------------------
+
+function revelarPapel(){
+
+    if(papelRevelado) return;
+
+    papelRevelado = true;
+
+    const papel =
+        papeisJogadores[jogadorAtual];
+
+    let icone;
+    let nome;
+    let mensagem;
+
+    if(papel === "prefeito"){
+
+        icone = "👑";
+        nome = "PREFEITO";
+        mensagem = "Você é o Prefeito.";
+
+    }
+
+    else if(papel === "lobisomem"){
+
+        icone = "🐺";
+        nome = "LOBISOMEM";
+        mensagem = "Você é o Lobisomem.";
+
+    }
+
+    else if(papel === "vidente"){
+
+        icone = "🔮";
+        nome = "VIDENTE";
+        mensagem = "Você é o Vidente.";
+
+    }
+
+    else{
+
+        icone = "🧑‍🌾";
+        nome = "ALDEÃO";
+        mensagem = "Você é um Aldeão.";
+
+    }
+
+    mostrar(`
+
+        <div class="papelRevelado">
+
+            <div class="iconePapel">
+                ${icone}
+            </div>
+
+            <h2>
+                ${nome}
+            </h2>
+
+            <p>
+                ${mensagem}
+            </p>
+
+            <p class="instrucao">
+                Memorize seu papel.
+                Não deixe o próximo jogador ver.
+            </p>
+
+            <button id="entendiPapel">
+
+                ENTENDI
+
+            </button>
+
+        </div>
+
+    `);
+
+    document
+        .getElementById("entendiPapel")
+        .onclick = proximoJogador;
+
+}
+
+
+//------------------------
+// PRÓXIMO JOGADOR
+//------------------------
+
+function proximoJogador(){
+
+    jogadorAtual++;
+
+    if(jogadorAtual < quantidadeJogadores){
+
+        mostrar(`
+
+            <div class="passarCelular">
+
+                <div class="iconePassagem">
+                    📱
+                </div>
+
+                <h2>
+                    Passe o celular
+                </h2>
+
+                <p>
+                    Passe o celular para o próximo jogador.
+                </p>
+
+                <button id="proximo">
+
+                    PRÓXIMO JOGADOR
+
+                </button>
+
+            </div>
+
+        `);
+
+        document
+            .getElementById("proximo")
+            .onclick = distribuirPapel;
+
+    }
+
+    else{
+
+        finalizarDistribuicao();
+
+    }
+
+}
+
+
+//------------------------
+// TODOS RECEBERAM O PAPEL
+//------------------------
+
+function finalizarDistribuicao(){
+
+    mostrar(`
+
+        <div class="distribuicao">
+
+            <div class="iconePassagem">
+                🎭
+            </div>
+
+            <h2>
+                Todos receberam seus papéis!
+            </h2>
+
+            <p>
+                Agora a partida vai começar.
+            </p>
+
+            <button id="continuarPartida">
+
+                CONTINUAR
+
+            </button>
+
+        </div>
+
+    `);
+
+    document
+        .getElementById("continuarPartida")
+        .onclick = dormirTodos;
+
+}
 
 function dormirTodos(){
 
