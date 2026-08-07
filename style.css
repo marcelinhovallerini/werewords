@@ -693,3 +693,112 @@ button:hover{
     }
 
 }
+
+/*========================
+  DISTRIBUIÇÃO DE PAPÉIS
+========================*/
+
+.distribuicao,
+.papelRevelado,
+.passarCelular{
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:22px;
+
+    text-align:center;
+
+}
+
+.iconePassagem{
+
+    font-size:90px;
+
+    filter:
+        drop-shadow(
+            0 0 12px rgba(255,210,90,.35)
+        );
+
+}
+
+.iconePapel{
+
+    font-size:120px;
+
+    line-height:1;
+
+}
+
+.papelRevelado p{
+
+    font-size:28px;
+
+    color:#ecd89d;
+
+}
+
+.instrucao{
+
+    max-width:800px;
+
+    font-size:22px !important;
+
+    color:#d9c38c !important;
+
+    line-height:1.5;
+
+}
+
+#revelarPapel,
+#entendiPapel,
+#proximo,
+#continuarPartida{
+
+    min-width:380px;
+
+    margin-top:10px;
+
+}
+
+@media (max-width:768px){
+
+    .iconePassagem{
+
+        font-size:65px;
+
+    }
+
+    .iconePapel{
+
+        font-size:85px;
+
+    }
+
+    .instrucao{
+
+        font-size:17px !important;
+
+        max-width:90vw;
+
+    }
+
+    #revelarPapel,
+    #entendiPapel,
+    #proximo,
+    #continuarPartida{
+
+        min-width:0;
+
+        width:90%;
+
+    }
+
+}
