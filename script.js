@@ -746,7 +746,7 @@ function prefeitoDorme(){
 
     falar("Prefeito, feche os olhos.",()=>{
 
-        setTimeout(lobisomem,2000);
+        setTimeout(lobisomem,4000);
 
     });
 
@@ -772,7 +772,7 @@ function lobisomem(){
 
     falar("Lobisomem, acorde.");
 
-    setTimeout(lobisomemDorme,4000);
+    setTimeout(lobisomemDorme,6000);
 
 }
 
@@ -794,11 +794,11 @@ function lobisomemDorme(){
 
         if(videnteAtivo){
 
-    setTimeout(vidente,2000);
+    setTimeout(vidente,4000);
 
 	}else{
 
-    setTimeout(todosAcordam,2000);
+    setTimeout(todosAcordam,4000);
 
 }
 
