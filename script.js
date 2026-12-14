@@ -826,7 +826,7 @@ function vidente(){
 
     falar("Vidente, acorde.");
 
-    setTimeout(videnteDorme,4000);
+    setTimeout(videnteDorme,6000);
 
 }
 
@@ -846,7 +846,7 @@ function videnteDorme(){
 
     falar("Vidente, feche os olhos.",()=>{
 
-        setTimeout(todosAcordam,1200);
+        setTimeout(todosAcordam,400);
 
     });
 
